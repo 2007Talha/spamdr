@@ -24,18 +24,31 @@
   }
 }
 
-body {
+html, body {
   background-color: var(--bg-main);
   color: var(--text-primary);
   font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   transition: background-color 0.2s ease, color 0.2s ease;
+  max-width: 100vw;
   overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Prevent text/URL horizontal overflow on small mobile displays */
+p, span, h1, h2, h3, h4, h5, h6, code, pre {
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 /* Custom minimal scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
 }
 
 ::-webkit-scrollbar-track {

@@ -110,23 +110,23 @@ export default function HomePage() {
         <motion.h1
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-zinc-950 dark:text-white max-w-4xl mx-auto leading-[1.1]"
+          className="text-3xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-zinc-950 dark:text-white max-w-4xl mx-auto leading-[1.15]"
         >
           Stop Cyber Threats <br />
           <span className="text-zinc-500 dark:text-zinc-400">Before You Click.</span>
         </motion.h1>
 
         {/* Real-time Typing Subtitle */}
-        <p className="text-base sm:text-xl text-zinc-600 dark:text-zinc-400 font-mono max-w-2xl mx-auto h-12 flex items-center justify-center">
+        <p className="text-sm sm:text-xl text-zinc-600 dark:text-zinc-400 font-mono max-w-2xl mx-auto min-h-[3rem] flex items-center justify-center text-center">
           <span>{typedText}</span>
-          <span className="inline-block w-2 h-5 bg-zinc-900 dark:bg-white ml-1 animate-pulse" />
+          <span className="inline-block w-2 h-4 bg-zinc-900 dark:bg-white ml-1 animate-pulse" />
         </p>
 
         {/* Action Buttons */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4"
+          className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2"
         >
           <Link
             href="/scan"
@@ -144,9 +144,9 @@ export default function HomePage() {
         </motion.div>
 
         {/* Live Interactive Scanner Bar */}
-        <div className="pt-10 max-w-3xl mx-auto">
-          <div className="p-3 rounded-2xl border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-xl flex flex-col sm:flex-row items-center gap-3">
-            <div className="flex items-center gap-2 px-3 text-zinc-400 text-xs font-mono w-full sm:w-auto">
+        <div className="pt-8 max-w-3xl mx-auto w-full">
+          <div className="p-3 rounded-2xl border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-xl flex flex-col sm:flex-row items-center gap-2.5 w-full">
+            <div className="flex items-center gap-2 px-2 text-zinc-400 text-xs font-mono w-full sm:w-auto shrink-0">
               <Lock className="w-4 h-4" />
               <span>https://</span>
             </div>
@@ -154,11 +154,11 @@ export default function HomePage() {
               type="text"
               readOnly
               value="micros0ft-verify-account.info/login"
-              className="w-full bg-zinc-50 dark:bg-zinc-950 px-3 py-2 rounded-lg text-xs font-mono text-zinc-800 dark:text-zinc-200 outline-none border border-zinc-200 dark:border-zinc-800"
+              className="w-full bg-zinc-50 dark:bg-zinc-950 px-3 py-2 rounded-lg text-xs font-mono text-zinc-800 dark:text-zinc-200 outline-none border border-zinc-200 dark:border-zinc-800 truncate"
             />
             <Link
               href="/scan?sample=url"
-              className="w-full sm:w-auto px-5 py-2 rounded-lg bg-red-600 text-white font-bold text-xs hover:bg-red-700 transition-colors whitespace-nowrap"
+              className="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-red-600 text-white font-bold text-xs hover:bg-red-700 transition-colors whitespace-nowrap text-center shrink-0"
             >
               Scan Live Demo
             </Link>
