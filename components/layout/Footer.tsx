@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
         
         <div className="flex items-center gap-3">
-          <SpamDrLogo size="sm" showText={true} />
+          <SpamDrLogo size="sm" showIcon={false} showText={true} />
           <span className="text-xs text-zinc-500 font-mono border-l border-zinc-200 dark:border-zinc-800 pl-3">
             © {new Date().getFullYear()} UGZ Devs. All rights reserved.
           </span>

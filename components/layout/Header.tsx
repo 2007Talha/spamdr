@@ -29,7 +29,7 @@ export default function Header() {
         
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2 group">
-          <SpamDrLogo size="md" showTag={true} />
+          <SpamDrLogo size="md" showIcon={false} showTag={false} />
         </Link>
 
         {/* Desktop Navigation Links */}

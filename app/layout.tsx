@@ -6,6 +6,11 @@ import CyberBackground from '@/components/ui/CyberBackground';
 export const metadata: Metadata = {
   title: 'Spam Dr - Free AI-Powered Spam & Phishing Detection by UGZ Devs',
   description: '100% Free AI-powered cybersecurity platform that detects legitimate, suspicious, phishing, scam, and malware threats across URLs, emails, SMS, QR codes, and files.',
+  icons: {
+    icon: '/logo.png',
+    shortcut: '/logo.png',
+    apple: '/logo.png',
+  },
 };
 
 export default function RootLayout({
