@@ -134,7 +134,7 @@ export default function DashboardPage() {
                 </span>
               </div>
               <h3 className="text-xl font-bold text-zinc-900 dark:text-white">
-                All Shield AI Heuristics Active
+                All Spam Dr Heuristics Active
               </h3>
               <p className="text-xs text-zinc-500 leading-relaxed">
                 Your environment is actively protected against typosquatting, credential harvesting, fake SMS OTP traps, and malicious document macro execution.

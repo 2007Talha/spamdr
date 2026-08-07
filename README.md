@@ -1,8 +1,8 @@
-# ShieldAI - Enterprise AI-Powered Spam & Phishing Detection Platform
+# Spam Dr - Free AI-Powered Spam & Phishing Protection by UGZ Devs
 
-ShieldAI is a modern, enterprise-grade cybersecurity platform designed to analyze URLs, Emails, SMS, QR Codes, Attachments, Phone Numbers, and Images for phishing, scam, spam, and malware threats.
+Spam Dr is a modern, 100% free cybersecurity platform designed to analyze URLs, Emails, SMS, QR Codes, Attachments, Phone Numbers, and Images for phishing, scam, spam, and malware threats.
 
-Built with a high-contrast monochrome design system (Black & White dark mode + crisp light mode), plain-English threat breakdowns, multi-provider AI model support (OpenAI, Gemini, Claude), and production security audit compliance.
+Built by **UGZ Devs** with a high-contrast monochrome design system (Black & White dark mode + crisp light mode), plain-English threat breakdowns, multi-provider AI model support (OpenAI, Gemini, Claude), and production security audit compliance.
 
 ---
 
@@ -45,7 +45,7 @@ Built with a high-contrast monochrome design system (Black & White dark mode + c
 
 ### 6. 🧩 Chrome & Edge Browser Extension
 - Manifest V3 browser extension packaged under `/public/extension`.
-- Right-click context menus: "Analyze Link with ShieldAI", "Analyze Selected Text with ShieldAI".
+- Right-click context menus: "Analyze Link with Spam Dr", "Analyze Selected Text with Spam Dr".
 
 ---
 
@@ -74,7 +74,7 @@ npm run build
 npm start
 ```
 
-Visit `http://localhost:3000` to access ShieldAI.
+Visit `http://localhost:3000` to access Spam Dr.
 
 ---
 

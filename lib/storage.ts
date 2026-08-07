@@ -1,7 +1,8 @@
 import { ScanResult, SecurityStats } from '@/types';
 
-const STORAGE_KEY = 'shieldai_scan_history';
-const SETTINGS_KEY = 'shieldai_user_settings';
+const STORAGE_KEY = 'spamdr_scan_history';
+const SETTINGS_KEY = 'spamdr_user_settings';
+const LEGACY_STORAGE_KEY = 'shieldai_scan_history';
 
 export const INITIAL_SAMPLE_SCANS: ScanResult[] = [
   {
@@ -96,7 +97,10 @@ export const INITIAL_SAMPLE_SCANS: ScanResult[] = [
 export function getStoredScans(): ScanResult[] {
   if (typeof window === 'undefined') return INITIAL_SAMPLE_SCANS;
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    let raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) {
+      raw = localStorage.getItem(LEGACY_STORAGE_KEY);
+    }
     if (!raw) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(INITIAL_SAMPLE_SCANS));
       return INITIAL_SAMPLE_SCANS;

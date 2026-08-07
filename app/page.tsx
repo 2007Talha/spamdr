@@ -73,20 +73,20 @@ export default function HomePage() {
 
   const faqs = [
     {
-      q: 'How does ShieldAI detect phishing and scam messages?',
-      a: 'ShieldAI combines multi-provider AI language models with automated cybersecurity checks. It looks at domain age, SSL encryption, fake typosquatting spellings, SPF/DKIM email headers, and urgency pressure patterns.'
+      q: 'How does Spam Dr detect phishing and scam messages?',
+      a: 'Spam Dr combines multi-provider AI language models with automated cybersecurity checks. It looks at domain age, SSL encryption, fake typosquatting spellings, SPF/DKIM email headers, and urgency pressure patterns.'
     },
     {
       q: 'Is my personal data kept private when scanning?',
-      a: 'Yes. ShieldAI complies with strict privacy standards. No personal data, email addresses, or phone numbers are stored in plain text or logged to external analytics.'
+      a: 'Yes. Spam Dr complies with strict privacy standards. No personal data, email addresses, or phone numbers are stored in plain text or logged to external analytics.'
     },
     {
       q: 'Which AI models are supported?',
       a: 'You can switch between OpenAI GPT-4o, Google Gemini, Anthropic Claude 3.5, or local Cyber-LLM heuristics directly from settings.'
     },
     {
-      q: 'Can I integrate ShieldAI with my company using an API?',
-      a: 'Yes! ShieldAI provides developer REST endpoints (/api/v1/scan/url, /api/v1/scan/email, /api/v1/scan/sms, etc.) with rate limiting and cURL/JS/Python support.'
+      q: 'Can I integrate Spam Dr with my app or service using an API?',
+      a: 'Yes! Spam Dr provides free developer REST endpoints (/api/v1/scan/url, /api/v1/scan/email, /api/v1/scan/sms, etc.) with cURL, JS, and Python code samples.'
     }
   ];
 
@@ -103,7 +103,7 @@ export default function HomePage() {
           className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-zinc-300 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 text-xs font-semibold text-zinc-700 dark:text-zinc-300"
         >
           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-          <span>Enterprise AI Security Engine 1.0</span>
+          <span>UGZ Devs AI Security Engine 1.0</span>
         </motion.div>
 
         {/* Headline */}
@@ -219,69 +219,70 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Pricing Section */}
+      {/* 100% Free App Section */}
       <section className="py-16 px-4 bg-zinc-50 dark:bg-zinc-950 border-t border-zinc-200 dark:border-zinc-800">
-        <div className="max-w-5xl mx-auto space-y-12">
-          <div className="text-center space-y-2">
-            <h2 className="text-3xl font-bold tracking-tight text-zinc-900 dark:text-white">Transparent Pricing</h2>
-            <p className="text-xs text-zinc-500">Choose the security tier that fits your needs.</p>
+        <div className="max-w-4xl mx-auto space-y-8 text-center">
+          <div className="space-y-3">
+            <span className="inline-block px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-extrabold text-xs tracking-wider uppercase">
+              100% Free & Open Access
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-white">
+              One Complete App. Entirely Free for Everyone.
+            </h2>
+            <p className="text-sm text-zinc-500 max-w-xl mx-auto">
+              Created by <strong className="text-zinc-800 dark:text-zinc-200">UGZ Devs</strong> to make cyber safety accessible to all. No paid tiers, no subscription locks, and no hidden limits.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="p-8 rounded-3xl border-2 border-emerald-500/30 dark:border-emerald-500/20 bg-white dark:bg-zinc-900 shadow-2xl relative overflow-hidden text-left">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/5 rounded-full blur-2xl pointer-events-none" />
             
-            {/* Free */}
-            <div className="p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 space-y-6 flex flex-col justify-between">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 relative z-10">
               <div className="space-y-4">
-                <div>
-                  <h3 className="text-lg font-bold text-zinc-900 dark:text-white">Personal</h3>
-                  <p className="text-xs text-zinc-500">Free forever for individuals</p>
+                <div className="inline-flex items-center gap-2 text-2xl font-black text-zinc-950 dark:text-white">
+                  <span>$0</span>
+                  <span className="text-xs font-semibold text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded-md uppercase">Free Forever</span>
                 </div>
-                <div className="text-3xl font-extrabold text-zinc-900 dark:text-white">$0 <span className="text-xs font-normal text-zinc-500">/ mo</span></div>
-                <ul className="space-y-2.5 text-xs text-zinc-600 dark:text-zinc-400">
-                  <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500" /> 50 Scans per day</li>
-                  <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500" /> URL, Email & SMS Scanner</li>
-                  <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500" /> Plain-English Explanations</li>
+                <p className="text-xs text-zinc-500 leading-relaxed">
+                  Full access to all 7 detection engines, AI provider integrations, browser extension, and REST API.
+                </p>
+                <div className="pt-2">
+                  <Link
+                    href="/scan"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 font-bold text-xs hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-all shadow-md w-full sm:w-auto"
+                  >
+                    <span>Start Scanning Now</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </div>
+
+              <div className="space-y-3 border-t sm:border-t-0 sm:border-l border-zinc-200 dark:border-zinc-800 pt-4 sm:pt-0 sm:pl-6">
+                <div className="text-xs font-bold uppercase tracking-wider text-zinc-400">Included Features</div>
+                <ul className="space-y-2.5 text-xs text-zinc-700 dark:text-zinc-300">
+                  <li className="flex items-center gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                    <span>Unlimited Scans across URL, Email, SMS & Files</span>
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                    <span>All 4 AI Reasoning Models (GPT-4o, Gemini, Claude, Local)</span>
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                    <span>Chrome & Edge Browser Extension Included</span>
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                    <span>Full REST API Access with Code Sandbox</span>
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                    <span>100% Private - Zero Plaintext Data Storage</span>
+                  </li>
                 </ul>
               </div>
-              <Link href="/scan" className="w-full py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-800 font-bold text-xs text-center hover:bg-zinc-100 dark:hover:bg-zinc-800">Start Free</Link>
             </div>
-
-            {/* Pro Featured */}
-            <div className="p-6 rounded-2xl border-2 border-zinc-900 dark:border-zinc-100 bg-white dark:bg-zinc-900 space-y-6 flex flex-col justify-between relative shadow-xl">
-              <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 font-bold text-[10px] tracking-wider uppercase">MOST POPULAR</span>
-              <div className="space-y-4">
-                <div>
-                  <h3 className="text-lg font-bold text-zinc-900 dark:text-white">Pro Cybersecurity</h3>
-                  <p className="text-xs text-zinc-500">For power users and small teams</p>
-                </div>
-                <div className="text-3xl font-extrabold text-zinc-900 dark:text-white">$19 <span className="text-xs font-normal text-zinc-500">/ mo</span></div>
-                <ul className="space-y-2.5 text-xs text-zinc-600 dark:text-zinc-400">
-                  <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500" /> Unlimited Scans</li>
-                  <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500" /> All 7 Scanner Types</li>
-                  <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500" /> AI Provider Switcher (GPT-4o, Gemini, Claude)</li>
-                  <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500" /> Chrome & Edge Browser Extension</li>
-                </ul>
-              </div>
-              <Link href="/scan" className="w-full py-2.5 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 font-bold text-xs text-center hover:opacity-90">Get Pro</Link>
-            </div>
-
-            {/* Enterprise */}
-            <div className="p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 space-y-6 flex flex-col justify-between">
-              <div className="space-y-4">
-                <div>
-                  <h3 className="text-lg font-bold text-zinc-900 dark:text-white">Enterprise API</h3>
-                  <p className="text-xs text-zinc-500">For security operations & platforms</p>
-                </div>
-                <div className="text-3xl font-extrabold text-zinc-900 dark:text-white">$99 <span className="text-xs font-normal text-zinc-500">/ mo</span></div>
-                <ul className="space-y-2.5 text-xs text-zinc-600 dark:text-zinc-400">
-                  <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500" /> 100,000 API Requests</li>
-                  <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500" /> Custom Machine Learning Models</li>
-                  <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500" /> 24/7 Dedicated Support</li>
-                </ul>
-              </div>
-              <Link href="/api-docs" className="w-full py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-800 font-bold text-xs text-center hover:bg-zinc-100 dark:hover:bg-zinc-800">Explore API</Link>
-            </div>
-
           </div>
         </div>
       </section>

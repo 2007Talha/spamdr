@@ -11,15 +11,15 @@ export default function ApiDocsPage() {
   const [apiResponse, setApiResponse] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
-  const apiKey = 'sh_live_9481a8c920f129a';
+  const apiKey = 'sd_live_9481a8c920f129a';
 
   const snippets: Record<string, Record<'curl' | 'js' | 'python', string>> = {
     '/api/v1/scan/url': {
-      curl: `curl -X POST https://shieldai.app/api/v1/scan/url \\
+      curl: `curl -X POST https://spamdr.app/api/v1/scan/url \\
   -H "Authorization: Bearer ${apiKey}" \\
   -H "Content-Type: application/json" \\
   -d '{"url": "https://micros0ft-login.info/auth"}'`,
-      js: `const response = await fetch('https://shieldai.app/api/v1/scan/url', {
+      js: `const response = await fetch('https://spamdr.app/api/v1/scan/url', {
   method: 'POST',
   headers: {
     'Authorization': 'Bearer ${apiKey}',
@@ -31,7 +31,7 @@ const data = await response.json();
 console.log(data);`,
       python: `import requests
 
-url = "https://shieldai.app/api/v1/scan/url"
+url = "https://spamdr.app/api/v1/scan/url"
 headers = {
     "Authorization": "Bearer ${apiKey}",
     "Content-Type": "application/json"
@@ -42,32 +42,32 @@ response = requests.post(url, headers=headers, json=payload)
 print(response.json())`
     },
     '/api/v1/scan/email': {
-      curl: `curl -X POST https://shieldai.app/api/v1/scan/email \\
+      curl: `curl -X POST https://spamdr.app/api/v1/scan/email \\
   -H "Authorization: Bearer ${apiKey}" \\
   -H "Content-Type: application/json" \\
   -d '{"emailText": "Subject: URGENT: Account Suspended. Verify now at http://bit.ly/fake"}'`,
-      js: `const res = await fetch('https://shieldai.app/api/v1/scan/email', {
+      js: `const res = await fetch('https://spamdr.app/api/v1/scan/email', {
   method: 'POST',
   headers: { 'Authorization': 'Bearer ${apiKey}', 'Content-Type': 'application/json' },
   body: JSON.stringify({ emailText: 'URGENT: Account locked...' })
 });
 console.log(await res.json());`,
       python: `import requests
-res = requests.post('https://shieldai.app/api/v1/scan/email', headers={'Authorization': 'Bearer ${apiKey}'}, json={'emailText': 'URGENT: Account locked...'})
+res = requests.post('https://spamdr.app/api/v1/scan/email', headers={'Authorization': 'Bearer ${apiKey}'}, json={'emailText': 'URGENT: Account locked...'})
 print(res.json())`
     },
     '/api/v1/scan/sms': {
-      curl: `curl -X POST https://shieldai.app/api/v1/scan/sms \\
+      curl: `curl -X POST https://spamdr.app/api/v1/scan/sms \\
   -H "Authorization: Bearer ${apiKey}" \\
   -H "Content-Type: application/json" \\
   -d '{"smsText": "Share OTP 982104 to prevent bank account closure."}'`,
-      js: `fetch('https://shieldai.app/api/v1/scan/sms', {
+      js: `fetch('https://spamdr.app/api/v1/scan/sms', {
   method: 'POST',
   headers: { 'Authorization': 'Bearer ${apiKey}', 'Content-Type': 'application/json' },
   body: JSON.stringify({ smsText: 'Share OTP 982104...' })
 }).then(r => r.json()).then(console.log);`,
       python: `import requests
-res = requests.post('https://shieldai.app/api/v1/scan/sms', headers={'Authorization': 'Bearer ${apiKey}'}, json={'smsText': 'Share OTP 982104...'})
+res = requests.post('https://spamdr.app/api/v1/scan/sms', headers={'Authorization': 'Bearer ${apiKey}'}, json={'smsText': 'Share OTP 982104...'})
 print(res.json())`
     }
   };
@@ -116,7 +116,7 @@ print(res.json())`
             REST API & Developer Sandbox
           </h1>
           <p className="text-xs sm:text-sm text-zinc-500">
-            Integrate ShieldAI threat detection directly into your backend or platform via REST endpoints.
+            Integrate Spam Dr threat detection directly into your backend or platform via REST endpoints.
           </p>
         </div>
 

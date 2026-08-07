@@ -66,7 +66,7 @@ export default function Sidebar() {
         {/* Security Status Box */}
         <div className="p-3.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 space-y-2">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-semibold text-zinc-800 dark:text-zinc-200">Spam Dr Status</span>
+            <span className="font-semibold text-zinc-800 dark:text-zinc-200">Spam Dr (UGZ Devs)</span>
             <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
               ONLINE

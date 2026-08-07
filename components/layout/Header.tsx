@@ -6,6 +6,8 @@ import { Shield, Cpu, ExternalLink, Activity, Menu, X } from 'lucide-react';
 import ThemeToggle from '@/components/ui/ThemeToggle';
 import { useState } from 'react';
 
+import SpamDrLogo from '@/components/ui/SpamDrLogo';
+
 export default function Header() {
   const pathname = usePathname();
   const [selectedModel, setSelectedModel] = useState('gpt-4o');
@@ -27,17 +29,7 @@ export default function Header() {
         
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2 group">
-          <div className="w-9 h-9 rounded-lg bg-zinc-900 dark:bg-zinc-100 flex items-center justify-center text-white dark:text-zinc-950 font-bold transition-transform group-hover:scale-105">
-            <Shield className="w-5 h-5 fill-current" />
-          </div>
-          <div>
-            <span className="font-extrabold text-lg tracking-tight text-zinc-900 dark:text-zinc-100">
-              Spam <span className="text-zinc-500">Dr</span>
-            </span>
-            <span className="hidden sm:inline-block ml-2 text-[10px] uppercase tracking-widest px-1.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 text-zinc-500 font-mono">
-              Enterprise v1.0
-            </span>
-          </div>
+          <SpamDrLogo size="md" showTag={true} />
         </Link>
 
         {/* Desktop Navigation Links */}

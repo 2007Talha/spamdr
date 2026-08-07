@@ -15,9 +15,9 @@ export default function AdminPage() {
   const [newDomain, setNewDomain] = useState('');
 
   const [users, setUsers] = useState([
-    { id: 'usr_01', name: 'Talha Admin', email: 'admin@shieldai.app', role: 'Super Admin', scans: 1420 },
+    { id: 'usr_01', name: 'Talha Admin', email: 'admin@spamdr.app', role: 'Super Admin', scans: 1420 },
     { id: 'usr_02', name: 'Security Analyst', email: 'analyst@corp.com', role: 'Security Manager', scans: 580 },
-    { id: 'usr_03', name: 'DevOps Engineer', email: 'dev@enterprise.io', role: 'User', scans: 190 },
+    { id: 'usr_03', name: 'DevOps Engineer', email: 'dev@ugzdevs.io', role: 'User', scans: 190 },
   ]);
 
   const addBlacklistDomain = () => {
@@ -38,7 +38,7 @@ export default function AdminPage() {
         
         <div>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-white">
-            Enterprise Admin Console
+            UGZ Devs Admin Console
           </h1>
           <p className="text-xs sm:text-sm text-zinc-500">
             User management, active domain blacklists, audit logs, and machine learning feedback loops.
@@ -122,7 +122,7 @@ export default function AdminPage() {
             </h2>
           </div>
           <p className="text-xs text-zinc-500 leading-relaxed">
-            ShieldAI learns from user report feedback (false positives and false negatives) to continuously increase heuristic precision.
+            Spam Dr learns from user report feedback (false positives and false negatives) to continuously increase heuristic precision.
           </p>
 
           <button

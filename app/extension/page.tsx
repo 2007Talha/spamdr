@@ -27,7 +27,7 @@ export default function ExtensionPage() {
             </div>
             <div>
               <h2 className="text-base font-bold text-zinc-900 dark:text-white">
-                ShieldAI Manifest V3 Package
+                Spam Dr Manifest V3 Package
               </h2>
               <p className="text-xs text-zinc-500">Compatible with Google Chrome, Microsoft Edge, Brave, and Opera</p>
             </div>
@@ -35,7 +35,7 @@ export default function ExtensionPage() {
 
           <a
             href="/extension/manifest.json"
-            download="shieldai_extension.json"
+            download="spamdr_extension.json"
             className="w-full py-3 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 font-bold text-xs hover:opacity-90 transition-colors flex items-center justify-center gap-2 shadow-sm inline-block text-center"
           >
             <Download className="w-4 h-4 inline" />
