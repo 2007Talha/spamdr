@@ -6,7 +6,7 @@
   :root {
     --bg-main: #F8FAFC;
     --bg-card: #FFFFFF;
-    --bg-hover: #F1F5F9;
+    --bg-subtle: #F1F5F9;
     --border-color: #E2E8F0;
     --text-primary: #0F172A;
     --text-muted: #475569;
@@ -14,12 +14,12 @@
   }
 
   .dark {
-    --bg-main: #06070A;
-    --bg-card: #0E1117;
-    --bg-hover: #161B24;
-    --border-color: #1F2430;
-    --text-primary: #F8FAFC;
-    --text-muted: #94A3B8;
+    --bg-main: #09090B;
+    --bg-card: #111114;
+    --bg-subtle: #18181B;
+    --border-color: #27272A;
+    --text-primary: #FAFAFA;
+    --text-muted: #A1A1AA;
     --accent-primary: #10B981;
   }
 }
@@ -70,7 +70,12 @@ html[data-comfort="true"] body {
 }
 
 .dark .surface-card {
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 30px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+
+.surface-subtle {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
 }
 
 ::-webkit-scrollbar {
@@ -88,5 +93,5 @@ html[data-comfort="true"] body {
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: #1F2430;
+  background: #27272A;
 }

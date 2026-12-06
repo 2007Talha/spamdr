@@ -28,18 +28,15 @@ export default function ScanResultReport({ result }: ScanResultReportProps) {
   };
 
   return (
-    <section
-      aria-labelledby="analysis-report-title"
-      className="surface-card p-6 rounded-3xl space-y-6"
-    >
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+    <section aria-labelledby="analysis-report-title" className="surface-card p-6 rounded-3xl space-y-6">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800 pb-4">
         <div>
-          <span id="analysis-report-title" className="text-[10px] font-bold tracking-widest text-slate-500 uppercase">
+          <span id="analysis-report-title" className="text-[10px] font-bold tracking-widest text-zinc-500 uppercase">
             Report #{result.id} • {result.scamCategory}
           </span>
           <div className="flex flex-wrap items-center gap-3 mt-1.5">
             <ThreatBadge level={result.threatLevel} size="lg" />
-            <span className="text-xs text-slate-500 font-mono tabular-nums">
+            <span className="text-xs text-zinc-500 font-mono tabular-nums">
               Confidence: {result.confidence}%
             </span>
           </div>
@@ -52,7 +49,7 @@ export default function ScanResultReport({ result }: ScanResultReportProps) {
               downloadScanJson(result);
               setActionFeedback(`Downloaded spamdr-report-${result.id}.json`);
             }}
-            className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#06070A] font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-1.5"
+            className="surface-subtle px-3 py-1.5 rounded-xl font-semibold hover:opacity-85 flex items-center gap-1.5"
           >
             <Download className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Export JSON</span>
@@ -60,7 +57,7 @@ export default function ScanResultReport({ result }: ScanResultReportProps) {
           <button
             type="button"
             onClick={handleCopySummary}
-            className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#06070A] font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-1.5"
+            className="surface-subtle px-3 py-1.5 rounded-xl font-semibold hover:opacity-85 flex items-center gap-1.5"
           >
             <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Copy Summary</span>
@@ -90,18 +87,18 @@ export default function ScanResultReport({ result }: ScanResultReportProps) {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
-        <div className="flex justify-center md:border-r border-slate-200 dark:border-slate-800 pr-4">
+        <div className="flex justify-center md:border-r border-zinc-200 dark:border-zinc-800 pr-4">
           <RiskMeter score={result.score} size={170} />
         </div>
         <div className="md:col-span-2 space-y-3">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+          <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-500">
             Plain-English Risk Explanation
           </h3>
-          <p className="text-sm sm:text-base font-semibold text-slate-800 dark:text-slate-100 leading-relaxed">
+          <p className="text-sm sm:text-base font-semibold text-zinc-900 dark:text-zinc-100 leading-relaxed">
             {result.summary}
           </p>
           {result.whySuspicious.length > 0 && (
-            <ul className="space-y-1.5 text-xs text-slate-600 dark:text-slate-400">
+            <ul className="space-y-1.5 text-xs text-zinc-600 dark:text-zinc-400">
               {result.whySuspicious.map((item, i) => (
                 <li key={i} className="flex items-start gap-2">
                   <span className="text-rose-500 mt-0.5" aria-hidden="true">•</span>
@@ -117,10 +114,7 @@ export default function ScanResultReport({ result }: ScanResultReportProps) {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {result.indicators.map((ind, i) => (
-          <div
-            key={i}
-            className="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#06070A] flex items-start gap-3"
-          >
+          <div key={i} className="surface-subtle p-3.5 rounded-2xl flex items-start gap-3">
             <span className="mt-0.5" aria-hidden="true">
               {ind.status === 'pass' ? (
                 <CheckCircle2 className="w-4 h-4 text-emerald-500" />
@@ -131,8 +125,8 @@ export default function ScanResultReport({ result }: ScanResultReportProps) {
               )}
             </span>
             <div>
-              <div className="text-xs font-bold text-slate-900 dark:text-slate-100">{ind.name}</div>
-              <div className="text-[11px] text-slate-500 mt-0.5">{ind.detail}</div>
+              <div className="text-xs font-bold text-zinc-900 dark:text-zinc-100">{ind.name}</div>
+              <div className="text-[11px] text-zinc-500 mt-0.5">{ind.detail}</div>
             </div>
           </div>
         ))}
@@ -142,7 +136,7 @@ export default function ScanResultReport({ result }: ScanResultReportProps) {
         <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
           Actionable Safety Guidance ({result.contextMode === 'organization' ? 'Security Team' : 'Personal'})
         </span>
-        <ul className="space-y-1.5 text-xs text-slate-700 dark:text-slate-300">
+        <ul className="space-y-1.5 text-xs text-zinc-700 dark:text-zinc-300">
           {result.recommendedActions.map((action, i) => (
             <li key={i} className="flex items-start gap-2">
               <span className="font-bold text-emerald-600 dark:text-emerald-400">{i + 1}.</span>

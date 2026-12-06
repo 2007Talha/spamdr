@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className="dark" style={{ colorScheme: 'dark' }}>
-      <body className="min-h-screen bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 antialiased selection:bg-zinc-900 selection:text-white dark:selection:bg-zinc-100 dark:selection:text-zinc-900">
+      <body className="min-h-screen bg-[var(--bg-main)] text-[var(--text-primary)] antialiased selection:bg-emerald-600 selection:text-white">
         <SkipToContent />
         <CyberBackground />
         <Header />

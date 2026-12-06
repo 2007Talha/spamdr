@@ -25,7 +25,7 @@ export default function Header() {
   return (
     <header
       role="banner"
-      className="sticky top-0 z-40 w-full border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-[#06070A]/85 backdrop-blur-xl transition-colors"
+      className="sticky top-0 z-40 w-full border-b border-zinc-200/80 dark:border-zinc-800/80 bg-white/85 dark:bg-zinc-950/85 backdrop-blur-xl transition-colors"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
         <Link href="/" className="flex items-center gap-2 rounded-lg">
@@ -34,7 +34,7 @@ export default function Header() {
 
         <nav
           aria-label="Primary Navigation"
-          className="hidden md:flex items-center gap-1 p-1 rounded-full border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-[#0E1117]"
+          className="hidden md:flex items-center gap-1 p-1 rounded-full border border-zinc-200 dark:border-zinc-800 bg-zinc-100/80 dark:bg-zinc-900"
         >
           {NAV_LINKS.slice(0, 5).map((link) => {
             const active = pathname === link.href;
@@ -45,8 +45,8 @@ export default function Header() {
                 aria-current={active ? 'page' : undefined}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
                   active
-                    ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                    ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm'
+                    : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
                 }`}
               >
                 {link.label}
@@ -68,7 +68,7 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="md:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300"
+            className="md:hidden p-2 rounded-xl border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300"
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
           >
@@ -80,7 +80,7 @@ export default function Header() {
       {mobileMenuOpen && (
         <nav
           aria-label="Mobile Navigation"
-          className="md:hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0E1117] px-4 pt-2 pb-4 space-y-1"
+          className="md:hidden border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-4 pt-2 pb-4 space-y-1"
         >
           {NAV_LINKS.map((link) => (
             <Link
@@ -90,7 +90,7 @@ export default function Header() {
               className={`block px-3 py-2.5 rounded-xl text-sm font-semibold ${
                 pathname === link.href
                   ? 'bg-emerald-600 text-white'
-                  : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60'
+                  : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900'
               }`}
             >
               {link.label}

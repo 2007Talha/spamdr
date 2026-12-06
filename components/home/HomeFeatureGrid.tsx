@@ -72,10 +72,10 @@ export default function HomeFeatureGrid() {
     <>
       <section aria-labelledby="features-heading" className="py-16 px-4 sm:px-6 max-w-7xl mx-auto w-full space-y-10">
         <div className="text-center space-y-2">
-          <h2 id="features-heading" className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          <h2 id="features-heading" className="text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-white">
             Multi-Channel Scam &amp; Social-Engineering Protection
           </h2>
-          <p className="text-sm text-slate-500 max-w-xl mx-auto">
+          <p className="text-sm text-zinc-500 max-w-xl mx-auto">
             Plain-English explanations paired with actionable next steps for individuals and security teams.
           </p>
         </div>
@@ -92,12 +92,12 @@ export default function HomeFeatureGrid() {
                   <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
                     <Icon className="w-5 h-5" aria-hidden="true" />
                   </div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
+                  <span className="surface-subtle text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full text-zinc-500 dark:text-zinc-400">
                     {feat.tag}
                   </span>
                 </div>
-                <h3 className="text-base font-bold text-slate-900 dark:text-white">{feat.title}</h3>
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{feat.desc}</p>
+                <h3 className="text-base font-bold text-zinc-900 dark:text-white">{feat.title}</h3>
+                <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">{feat.desc}</p>
               </article>
             );
           })}
@@ -105,7 +105,7 @@ export default function HomeFeatureGrid() {
       </section>
 
       <section aria-labelledby="faq-heading" className="py-14 px-4 sm:px-6 max-w-4xl mx-auto w-full space-y-6">
-        <h2 id="faq-heading" className="text-2xl sm:text-3xl font-extrabold tracking-tight text-center text-slate-900 dark:text-white">
+        <h2 id="faq-heading" className="text-2xl sm:text-3xl font-extrabold tracking-tight text-center text-zinc-900 dark:text-white">
           Frequently Asked Questions
         </h2>
         <div className="space-y-3">
@@ -115,7 +115,7 @@ export default function HomeFeatureGrid() {
                 type="button"
                 aria-expanded={openFaq === idx}
                 onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                className="w-full p-4 text-left font-semibold text-sm flex items-center justify-between text-slate-900 dark:text-white"
+                className="w-full p-4 text-left font-semibold text-sm flex items-center justify-between text-zinc-900 dark:text-white"
               >
                 <span>{faq.q}</span>
                 <ChevronDown
@@ -124,7 +124,7 @@ export default function HomeFeatureGrid() {
                 />
               </button>
               {openFaq === idx && (
-                <div className="px-4 pb-4 text-xs text-slate-600 dark:text-slate-400 leading-relaxed border-t border-slate-100 dark:border-slate-800/80 pt-3">
+                <div className="px-4 pb-4 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed border-t border-zinc-200 dark:border-zinc-800 pt-3">
                   {faq.a}
                 </div>
               )}

@@ -46,7 +46,7 @@ function SidebarGroup({
 }) {
   return (
     <div>
-      <h2 className="px-3 text-[10px] font-bold tracking-widest text-slate-400 dark:text-slate-500 uppercase">
+      <h2 className="px-3 text-[10px] font-bold tracking-widest text-zinc-500 uppercase">
         {title}
       </h2>
       <nav aria-label={title} className="mt-2 space-y-1">
@@ -61,7 +61,7 @@ function SidebarGroup({
               className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all ${
                 isActive
                   ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-600/20'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60'
+                  : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900'
               }`}
             >
               <div className="flex items-center gap-2.5">
@@ -83,7 +83,7 @@ export default function Sidebar() {
   return (
     <aside
       aria-label="Platform Sidebar"
-      className="w-64 shrink-0 hidden lg:block border-r border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-[#06070A]/70 backdrop-blur-md p-4 min-h-[calc(100vh-4rem)]"
+      className="w-64 shrink-0 hidden lg:block border-r border-zinc-200/80 dark:border-zinc-800/80 bg-white/75 dark:bg-zinc-950/75 backdrop-blur-md p-4 min-h-[calc(100vh-4rem)]"
     >
       <div className="space-y-6 sticky top-20">
         <SidebarGroup title="Defense Workspace" items={CORE_ITEMS} pathname={pathname} />
@@ -91,13 +91,13 @@ export default function Sidebar() {
 
         <div className="p-3.5 rounded-2xl border border-emerald-500/25 bg-emerald-500/[0.06] space-y-1.5">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-bold text-slate-800 dark:text-slate-100">AI Shield Engine</span>
+            <span className="font-bold text-zinc-900 dark:text-zinc-100">AI Shield Engine</span>
             <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-600 dark:text-emerald-400">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
               READY
             </span>
           </div>
-          <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-snug">
+          <p className="text-[11px] text-zinc-600 dark:text-zinc-400 leading-snug">
             Gemini AI + Deterministic Guardrails with &lt;5ms LRU cache active.
           </p>
         </div>

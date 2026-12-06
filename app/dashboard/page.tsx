@@ -32,7 +32,7 @@ export default function DashboardPage() {
 
   const stats = useMemo(() => computeSecurityStats(scans), [scans]);
   const statCards = [
-    { label: 'Total Scans', value: stats.totalScans, color: 'text-slate-900 dark:text-white' },
+    { label: 'Total Scans', value: stats.totalScans, color: 'text-zinc-900 dark:text-white' },
     { label: 'Threats Flagged', value: stats.threatsDetected, color: 'text-rose-600 dark:text-rose-400' },
     { label: 'Safe Content', value: stats.safeMessages, color: 'text-emerald-600 dark:text-emerald-400' },
     { label: 'Scam & Spam', value: stats.spamMessages, color: 'text-purple-600 dark:text-purple-400' },
@@ -46,10 +46,10 @@ export default function DashboardPage() {
       <div className="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto w-full space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white">
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950 dark:text-white">
               Security Operations Dashboard
             </h1>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
               Live scam analytics, risk distribution, and recent threat evaluations.
             </p>
           </div>
@@ -58,7 +58,7 @@ export default function DashboardPage() {
               type="button"
               onClick={refreshData}
               aria-label="Refresh security metrics"
-              className="surface-card p-2.5 rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+              className="surface-card p-2.5 rounded-xl text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
             >
               <RefreshCw className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -74,7 +74,7 @@ export default function DashboardPage() {
         <section aria-label="Security Metrics Summary" className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
           {statCards.map((card) => (
             <div key={card.label} className="surface-card p-4 rounded-2xl space-y-1">
-              <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">{card.label}</div>
+              <div className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">{card.label}</div>
               <div className={`text-2xl font-extrabold tabular-nums ${card.color}`}>{card.value}</div>
             </div>
           ))}
@@ -82,12 +82,12 @@ export default function DashboardPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="surface-card p-6 rounded-3xl flex flex-col items-center justify-center space-y-3">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500">Average Risk Score</h2>
+            <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-500">Average Risk Score</h2>
             <RiskMeter score={stats.averageRiskScore} size={160} />
           </div>
           <div className="surface-card md:col-span-2 p-6 rounded-3xl flex flex-col justify-between space-y-4">
             <ThreatDistributionSvg stats={stats} />
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">
               All 8 scam &amp; phishing heuristic engines and zero-trust guardrails are active.
             </p>
           </div>
@@ -95,7 +95,7 @@ export default function DashboardPage() {
 
         <section aria-labelledby="recent-activity-heading" className="surface-card p-6 rounded-3xl space-y-4">
           <div className="flex items-center justify-between">
-            <h2 id="recent-activity-heading" className="text-sm font-bold text-slate-900 dark:text-white">
+            <h2 id="recent-activity-heading" className="text-sm font-bold text-zinc-900 dark:text-white">
               Recent Security Activity
             </h2>
             <Link href="/history" className="text-xs text-emerald-600 dark:text-emerald-400 hover:underline font-semibold flex items-center gap-1">
@@ -107,18 +107,18 @@ export default function DashboardPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500 uppercase tracking-wider text-[10px]">
+                <tr className="border-b border-zinc-200 dark:border-zinc-800 text-zinc-500 uppercase tracking-wider text-[10px]">
                   <th className="pb-2">Type</th>
                   <th className="pb-2">Input Preview</th>
                   <th className="pb-2">Classification</th>
                   <th className="pb-2">Score</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60">
+              <tbody className="divide-y divide-zinc-200/70 dark:divide-zinc-800/70">
                 {scans.slice(0, 5).map((scan) => (
                   <tr key={scan.id}>
-                    <td className="py-3 font-semibold uppercase text-slate-500 font-mono text-[10px]">{scan.type}</td>
-                    <td className="py-3 max-w-xs truncate font-mono text-slate-800 dark:text-slate-200">{scan.input}</td>
+                    <td className="py-3 font-semibold uppercase text-zinc-500 font-mono text-[10px]">{scan.type}</td>
+                    <td className="py-3 max-w-xs truncate font-mono text-zinc-800 dark:text-zinc-200">{scan.input}</td>
                     <td className="py-3"><ThreatBadge level={scan.threatLevel} size="sm" /></td>
                     <td className="py-3 font-bold tabular-nums">{scan.score}/100</td>
                   </tr>

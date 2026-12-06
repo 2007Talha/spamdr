@@ -5,6 +5,7 @@ import { analyzeSmsHeuristics } from '@/lib/scanners/smsScanner';
 import { analyzeSocialEngineeringHeuristics } from '@/lib/scanners/socialEngineeringScanner';
 import { analyzeFileHeuristics } from '@/lib/scanners/fileScanner';
 import { analyzePhoneHeuristics } from '@/lib/scanners/phoneScanner';
+import { detectScanChannel } from '@/lib/scanners/autoDetect';
 
 describe('Tier 1: Deterministic Scam & Threat Scanner Algorithms', () => {
   it('flags brand typosquatting URLs as Phishing with high risk score', () => {
@@ -56,5 +57,14 @@ describe('Tier 1: Deterministic Scam & Threat Scanner Algorithms', () => {
     const res = analyzePhoneHeuristics('+234 812 999 1234');
     expect(res.threatLevel).toBe('Scam');
     expect(res.technicalDetails?.country).toContain('Nigeria');
+  });
+
+  it('auto-detects URL, email, SMS, phone, file, and fake-offer channels accurately', () => {
+    expect(detectScanChannel('https://paypa1-verify.xyz')).toBe('url');
+    expect(detectScanChannel('From: alert@bank.com\nSubject: Urgent')).toBe('email');
+    expect(detectScanChannel('Share OTP 441290 to unlock bank')).toBe('sms');
+    expect(detectScanChannel('Congratulations! You won $5000 gift card')).toBe('social');
+    expect(detectScanChannel('invoice.docm')).toBe('file');
+    expect(detectScanChannel('+1 888-234-9012')).toBe('phone');
   });
 });
