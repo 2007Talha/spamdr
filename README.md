@@ -1,107 +1,62 @@
-# Spam Dr - Free AI-Powered Spam & Phishing Protection by UGZ Devs
+# Spam Dr — AI-Powered Digital Scam & Phishing Assessment
 
-Spam Dr is a modern, 100% free cybersecurity platform designed to analyze URLs, Emails, SMS, QR Codes, Attachments, Phone Numbers, and Images for phishing, scam, spam, and malware threats.
+> *"Build an AI-powered solution that can identify and assess digital scams such as phishing messages, fraudulent websites, fake offers, suspicious emails, and social-engineering attempts. The solution should explain why content appears risky and help users make safer decisions through clear, actionable guidance."*
 
-Built by **UGZ Devs** with a high-contrast monochrome design system (Black & White dark mode + crisp light mode), plain-English threat breakdowns, multi-provider AI model support (OpenAI, Gemini, Claude), and production security audit compliance.
-
----
-
-## 🌟 Key Capabilities & Feature Overview
-
-### 1. 🛡️ 7 Specialist Security Scanners
-- 🌐 **URL & Domain Scanner**: Analyzes domain age, typosquatting (`micros0ft-login.com`), HTTPS lock, TLD risk, and redirect chains.
-- 📧 **Email Scanner**: Header verification (SPF/DKIM/DMARC), sender domain spoofing, urgency/scare tactics NLP analysis.
-- 💬 **SMS Scanner**: OTP scams, bank account lockout traps, KYC fraud, and package delivery scam links.
-- 📷 **QR Code Scanner**: Decodes camera stream or uploaded QR images and evaluates target link safety before opening.
-- 📁 **Attachment Scanner**: Inspects PDF, DOCX, and ZIP archives for hidden executable scripts and macro threats.
-- 📞 **Phone Number Scanner**: Geographic region lookup, carrier verification, and community scam call database lookup.
-- 🖼️ **Image OCR Scanner**: Text extraction from screenshots with automatic link and phone threat analysis.
-
-### 2. ⚡ AI Engine & Multi-Provider Support
-- **OpenAI GPT-4o**: Nuanced NLP reasoning for context-heavy email header & text phishing analysis.
-- **Google Gemini Pro**: High-speed multimodal image & URL parsing.
-- **Anthropic Claude 3.5 Sonnet**: In-depth code & attachment analysis.
-- **Local Cyber-LLM**: Offline zero-latency security heuristic engine.
-
-### 3. 📊 Risk Meter Gauge & Plain-English Explanations
-- Animated SVG Circular Gauge (0–100 scale).
-- Simple English summaries ("Why this is dangerous", "What you should do right now", "Is it safe?").
-- Indicator breakdown tables and actionable security checklists.
-
-### 4. 📜 Scan History & Export Hub
-- Store and search past scan logs.
-- One-click **Export CSV** and **PDF Report Exporter**.
-- Detail modal drawer for deep inspection.
-
-### 5. 🔌 Developer REST API & Sandbox
-- Interactive cURL, JavaScript, and Python code snippets.
-- REST Endpoints:
-  - `POST /api/v1/scan/url`
-  - `POST /api/v1/scan/email`
-  - `POST /api/v1/scan/sms`
-  - `POST /api/v1/scan/file`
-  - `POST /api/v1/scan/image`
-  - `GET /api/v1/history`
-
-### 6. 🧩 Chrome & Edge Browser Extension
-- Manifest V3 browser extension packaged under `/public/extension`.
-- Right-click context menus: "Analyze Link with Spam Dr", "Analyze Selected Text with Spam Dr".
+**Spam Dr** (by UGZ Devs) combines server-side **Google Gemini 2.5 Flash** reasoning with a **100% offline deterministic cybersecurity engine** to assess suspicious content across 8 channels, explain **why content appears risky**, and deliver **clear, actionable guidance** tailored to both individuals/families and organization security teams.
 
 ---
 
-## 🔒 Security Audits Compliance (`vibe-coding-security-prompts.pdf`)
+## 1. Core Problem Statement Alignment
 
-1. **Secret Safety (Gitleaks)**: Zero hardcoded API keys or secret strings in source code. Environment variables template provided in `.env.example`.
-2. **Data Privacy (Bearer)**: Sanitized logging (`[REDACTED]`), no PII stored in localStorage or sent to external analytics.
-3. **Pre-Deploy Security**: HTTP security headers (`X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Content-Security-Policy`), generic sanitized error responses without stack trace leaks.
-4. **Input Safety**: Sanitization against XSS and SQL injection across all input forms and REST endpoints.
+- **Phishing Messages (`lib/scanners/smsScanner.ts`):** Detects OTP/PIN theft requests, fake bank lockouts, and courier smishing traps.
+- **Fraudulent Websites (`lib/scanners/urlScanner.ts`, `qrScanner.ts`):** Identifies brand typosquatting, raw IP hosts, high-risk TLDs, and missing TLS encryption.
+- **Fake Offers (`lib/scanners/socialEngineeringScanner.ts`):** Exposes lottery/giveaway bait, crypto doubling lures, and unrealistic reward claims.
+- **Suspicious Emails (`lib/scanners/emailScanner.ts`, `fileScanner.ts`):** Audits SPF/DKIM failure markers, sender domain spoofing, urgency pressure, and macro/executable attachments (`.docm`, `.pdf.exe`).
+- **Social-Engineering Attempts (`lib/scanners/socialEngineeringScanner.ts`, `phoneScanner.ts`):** Flags secrecy coercion, gift-card demands, remote-access pretexts, and scam caller patterns.
+- **Plain-English Risk Explanations & Actionable Decisions (`lib/scanners/guidanceBuilder.ts`, `components/scan/ScanResultReport.tsx`):** Every scan provides a 0–100 Risk Gauge, weighted risk drivers chart, bulleted "why this appears risky" breakdown, and step-by-step safety guidance.
 
 ---
 
-## 🚀 Quick Start & Installation
+## 2. Architecture & Defense-in-Depth Flow
+
+```text
+User Input (Scan Center / REST API)
+  ├─► 1. XSS & Control-Char Sanitizer (lib/security/sanitizer.ts)
+  ├─► 2. Prompt-Injection Guard & Delimiter Isolation (lib/security/promptGuard.ts)
+  ├─► 3. Pre-LLM PII Redaction [EMAIL/PHONE/SSN/CARD] (lib/security/piiRedactor.ts)
+  ├─► 4. Hash-Keyed LRU Response Cache (<5ms replay) (lib/cache/responseCache.ts)
+  ├─► 5. Deterministic O(1) Scam Engines (lib/scanners/*)
+  └─► 6. Server-Side Gemini 2.5 Flash (3.5s AbortController + Zod Validation + Offline Fallback)
+```
+
+---
+
+## 3. Quick Start & Verification
 
 ```bash
 # 1. Install dependencies
 npm install
 
-# 2. Start local development server
-npm run dev
+# 2. Optional: configure server-side Gemini API key in .env.local
+# GEMINI_API_KEY="your_actual_key"
 
-# 3. Build production bundle
+# 3. Run PromptWars verification checks
+npm run typecheck
+npm run lint
+npm test
 npm run build
-
-# 4. Run production server
-npm start
 ```
 
-Visit `http://localhost:3000` to access Spam Dr.
+Visit `http://localhost:3000/scan` to analyze suspicious URLs, emails, SMS messages, fake offers, QR payloads, files, phone numbers, or screenshot text.
 
 ---
 
-## 📁 Repository Structure
+## 4. PromptWars Evaluation Artifacts
 
-```
-spamchecker/
-├── app/
-│   ├── page.tsx               # High-contrast Landing Page
-│   ├── dashboard/page.tsx     # Security Operations Dashboard
-│   ├── scan/page.tsx          # 7-Tab Scan Center
-│   ├── history/page.tsx       # Scan Logs & CSV Exporter
-│   ├── threat-intel/page.tsx  # Threat Intel Feeds & Blacklist Lookup
-│   ├── api-docs/page.tsx      # Developer API Sandbox
-│   ├── settings/page.tsx      # AI Provider Switcher & Preferences
-│   ├── admin/page.tsx         # Admin Console & Domain Blacklist Manager
-│   └── extension/page.tsx     # Browser Extension Hub
-├── components/
-│   ├── layout/                # Header, Sidebar, Footer
-│   └── ui/                    # RiskMeter, ThreatBadge, ThemeToggle, CyberBackground
-├── lib/
-│   ├── ai-engine.ts           # Universal Threat Scan Reasoner
-│   ├── storage.ts             # LocalStorage & Security Stats
-│   └── scanners/              # URL, Email, SMS, File, Phone, QR, Image Heuristics
-├── public/
-│   └── extension/             # Chrome Manifest V3 Extension Files
-├── .env.example               # Environment Variables Template
-├── next.config.js             # Security Headers & Config
-└── tailwind.config.js         # Black & White Dark/Light Theme System
-```
+- [PROBLEM_ALIGNMENT.md](file:///c:/Users/Talha/A&S/spamchecker/PROBLEM_ALIGNMENT.md) — Requirements Traceability Matrix (`REQ-01`–`REQ-10`)
+- [SECURITY.md](file:///c:/Users/Talha/A&S/spamchecker/SECURITY.md) — Zero-Trust secrets, OWASP defenses, and 5-layer security pipeline
+- [EFFICIENCY.md](file:///c:/Users/Talha/A&S/spamchecker/EFFICIENCY.md) — Hash-keyed LRU caching, $O(1)$ lookups, and bundle minimization
+- [TESTING.md](file:///c:/Users/Talha/A&S/spamchecker/TESTING.md) — 5-tier offline test suite and verified results
+- [ACCESSIBILITY.md](file:///c:/Users/Talha/A&S/spamchecker/ACCESSIBILITY.md) — WCAG 2.2 AA compliance, Comfort Mode, and SVG Twin Representations
+- [CODE_QUALITY.md](file:///c:/Users/Talha/A&S/spamchecker/CODE_QUALITY.md) & [docs/CODE_QUALITY_REPORT.md](file:///c:/Users/Talha/A&S/spamchecker/docs/CODE_QUALITY_REPORT.md) — Modularity & line-limit compliance
+- [docs/DECISIONS.md](file:///c:/Users/Talha/A&S/spamchecker/docs/DECISIONS.md) & [docs/PLAN.md](file:///c:/Users/Talha/A&S/spamchecker/docs/PLAN.md) — ADRs and engineering roadmap

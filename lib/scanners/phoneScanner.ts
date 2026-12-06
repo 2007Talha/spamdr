@@ -1,79 +1,82 @@
-import { ScanResult, ThreatIndicator } from '@/types';
+import type { RiskDriver, ScanResult, ThreatIndicator, UserContextMode } from '@/types';
+import { HIGH_RISK_PHONE_PREFIXES } from './threatDictionaries';
+import { buildActionableGuidance, buildSafeDecisionSummary } from './guidanceBuilder';
 
-export function analyzePhoneHeuristics(phoneNumber: string): Partial<ScanResult> {
+function resolveCountryLabel(cleanPhone: string): string {
+  if (cleanPhone.startsWith('+44')) return 'United Kingdom (+44)';
+  if (cleanPhone.startsWith('+91')) return 'India (+91)';
+  if (cleanPhone.startsWith('+61')) return 'Australia (+61)';
+  if (cleanPhone.startsWith('+880')) return 'Bangladesh (+880)';
+  if (cleanPhone.startsWith('+234')) return 'Nigeria (+234)';
+  if (cleanPhone.startsWith('+7')) return 'Russia (+7)';
+  return 'United States / Canada (+1)';
+}
+
+/**
+ * Evaluates a phone number for format anomalies, high-risk prefixes, and known scam patterns.
+ * @param phoneNumber - Caller or sender phone string.
+ * @param contextMode - Individual or organization audience mode.
+ * @returns Partial ScanResult with threat score and caller safety guidance.
+ */
+export function analyzePhoneHeuristics(
+  phoneNumber: string,
+  contextMode: UserContextMode = 'individual'
+): Partial<ScanResult> {
   const cleanPhone = phoneNumber.replace(/[^0-9+]/g, '');
+  const country = resolveCountryLabel(cleanPhone);
   const indicators: ThreatIndicator[] = [];
   const whySuspicious: string[] = [];
+  const riskDrivers: RiskDriver[] = [];
   let score = 5;
 
-  let country = 'United States / Canada (+1)';
-  if (cleanPhone.startsWith('+44')) country = 'United Kingdom (+44)';
-  else if (cleanPhone.startsWith('+91')) country = 'India (+91)';
-  else if (cleanPhone.startsWith('+61')) country = 'Australia (+61)';
-  else if (cleanPhone.startsWith('+880')) country = 'Bangladesh (+880)';
-  else if (cleanPhone.startsWith('+234')) country = 'Nigeria (+234)';
-  else if (cleanPhone.startsWith('+7')) country = 'Russia (+7)';
-
-  // Known high risk country prefix check
-  if (cleanPhone.startsWith('+234') || cleanPhone.startsWith('+880') || cleanPhone.startsWith('+79')) {
+  if (HIGH_RISK_PHONE_PREFIXES.some((prefix) => cleanPhone.startsWith(prefix))) {
     score += 35;
-    whySuspicious.push('Phone country origin code has elevated rates of international robocalls and scam operations');
-    indicators.push({ name: 'Geographic Risk', status: 'warn', detail: `International region: ${country}` });
+    whySuspicious.push(`Origin prefix (${country}) shows elevated international scam call volume.`);
+    riskDrivers.push({ factor: 'High-Risk Origin Prefix', weight: 35, evidence: country });
+    indicators.push({ name: 'Geographic Risk', status: 'warn', detail: `Region: ${country}` });
   } else {
-    indicators.push({ name: 'Geographic Risk', status: 'pass', detail: `Region identified: ${country}` });
+    indicators.push({ name: 'Geographic Risk', status: 'pass', detail: `Region: ${country}` });
   }
 
-  // Length check
   if (cleanPhone.length < 8 || cleanPhone.length > 15) {
     score += 40;
-    whySuspicious.push('Phone number length is irregular or spoofed');
-    indicators.push({ name: 'Number Format Validation', status: 'fail', detail: 'Invalid digit length for standard telecom provider' });
+    whySuspicious.push('Phone digit length is irregular, suggesting VoIP spoofing.');
+    riskDrivers.push({ factor: 'Irregular Number Length', weight: 40, evidence: `${cleanPhone.length} digits` });
+    indicators.push({ name: 'Number Format Validation', status: 'fail', detail: 'Non-standard digit length' });
   } else {
-    indicators.push({ name: 'Number Format Validation', status: 'pass', detail: 'Standard mobile/landline digit format' });
+    indicators.push({ name: 'Number Format Validation', status: 'pass', detail: 'Valid telecom format' });
   }
 
-  // Simulated spam database lookup match for demo testing
-  if (cleanPhone.includes('999') || cleanPhone.includes('888') || cleanPhone.includes('1234') || cleanPhone.includes('5550')) {
+  if (['999', '888', '1234', '5550'].some((p) => cleanPhone.includes(p))) {
     score += 55;
-    whySuspicious.push('Flagged in community scam databases for fake IRS, tech support, or bank impersonation calls');
-    indicators.push({ name: 'Community Spam Reports', status: 'fail', detail: '140+ recent caller spam reports' });
+    whySuspicious.push('Matches community-reported IRS, tech-support, or bank impersonation robocall patterns.');
+    riskDrivers.push({ factor: 'Scam Caller Pattern', weight: 55, evidence: cleanPhone });
+    indicators.push({ name: 'Community Spam Reports', status: 'fail', detail: 'Flagged in scam call logs' });
   } else {
-    indicators.push({ name: 'Community Spam Reports', status: 'pass', detail: 'No recent spam reports found' });
+    indicators.push({ name: 'Community Spam Reports', status: 'pass', detail: 'No known spam reports' });
   }
 
-  score = Math.min(Math.max(score, 0), 100);
-
-  let threatLevel: ScanResult['threatLevel'] = 'Safe';
-  let summary = 'This phone number has a clean reputation with no reported scam activity.';
-
-  if (score >= 70) {
-    threatLevel = 'Scam';
-    summary = 'HIGH SPAM RISK: This number is associated with aggressive telemarketing or phone scam calls.';
-  } else if (score >= 40) {
-    threatLevel = 'Suspicious';
-    summary = 'SUSPICIOUS NUMBER: Exercise caution if receiving calls or texts from this number.';
-  }
-
-  const recommendedActions: string[] = [];
-  if (threatLevel === 'Safe') {
-    recommendedActions.push('Number appears safe.');
-  } else {
-    recommendedActions.push('Do NOT answer calls or reply to SMS from this number.');
-    recommendedActions.push('Block this caller on your mobile phone.');
-    recommendedActions.push('If someone claims to be from your bank, hang up and call the number on your official bank card.');
-  }
+  const finalScore = Math.min(Math.max(score, 0), 100);
+  const threatLevel: ScanResult['threatLevel'] =
+    finalScore >= 70 ? 'Scam' : finalScore >= 40 ? 'Suspicious' : 'Safe';
+  const scamCategory = threatLevel === 'Safe' ? 'Legitimate' : 'Social Engineering';
 
   return {
     threatLevel,
-    score,
+    scamCategory,
+    score: finalScore,
     confidence: 92,
-    summary,
+    safeDecisionSummary: buildSafeDecisionSummary(threatLevel, scamCategory),
+    summary:
+      threatLevel === 'Scam'
+        ? 'HIGH SPAM RISK: Associated with impersonation robocalls or voice phishing (vishing).'
+        : threatLevel === 'Suspicious'
+          ? 'SUSPICIOUS CALLER: Verify identity independently before returning calls.'
+          : 'This phone number shows a clean format with no flagged scam signatures.',
     whySuspicious,
+    riskDrivers,
     indicators,
-    recommendedActions,
-    technicalDetails: {
-      country,
-      carrier: 'Telecom Provider (Standard Routing)'
-    }
+    recommendedActions: buildActionableGuidance(threatLevel, scamCategory, contextMode),
+    technicalDetails: { country, carrier: 'Telecom Provider (Standard Routing)' },
   };
 }

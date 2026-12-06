@@ -3,9 +3,16 @@
 import { motion } from 'framer-motion';
 
 interface RiskMeterProps {
-  score: number; // 0 to 100
+  score: number;
   size?: number;
   strokeWidth?: number;
+}
+
+function getRiskVisuals(clampedScore: number): { strokeColor: string; statusText: string } {
+  if (clampedScore >= 75) return { strokeColor: '#EF4444', statusText: 'HIGH RISK' };
+  if (clampedScore >= 45) return { strokeColor: '#F59E0B', statusText: 'SUSPICIOUS' };
+  if (clampedScore >= 20) return { strokeColor: '#8B5CF6', statusText: 'MODERATE' };
+  return { strokeColor: '#10B981', statusText: 'SAFE' };
 }
 
 export default function RiskMeter({ score = 0, size = 180, strokeWidth = 12 }: RiskMeterProps) {
@@ -14,26 +21,11 @@ export default function RiskMeter({ score = 0, size = 180, strokeWidth = 12 }: R
   const radius = center - strokeWidth * 2;
   const circumference = 2 * Math.PI * radius;
   const strokeDashoffset = circumference - (clampedScore / 100) * circumference;
-
-  // Determine status colors based on score
-  let strokeColor = '#10B981'; // Emerald (Safe)
-  let statusText = 'SAFE';
-
-  if (clampedScore >= 75) {
-    strokeColor = '#EF4444'; // Red (Hazard)
-    statusText = 'HIGH RISK';
-  } else if (clampedScore >= 45) {
-    strokeColor = '#F59E0B'; // Amber (Suspicious)
-    statusText = 'SUSPICIOUS';
-  } else if (clampedScore >= 20) {
-    strokeColor = '#8B5CF6'; // Purple (Caution)
-    statusText = 'MODERATE';
-  }
+  const { strokeColor, statusText } = getRiskVisuals(clampedScore);
 
   return (
     <div className="relative flex flex-col items-center justify-center">
-      <svg width={size} height={size} className="transform -rotate-90">
-        {/* Background track circle */}
+      <svg width={size} height={size} className="transform -rotate-90" aria-hidden="true">
         <circle
           cx={center}
           cy={center}
@@ -42,8 +34,6 @@ export default function RiskMeter({ score = 0, size = 180, strokeWidth = 12 }: R
           strokeWidth={strokeWidth}
           className="text-zinc-200 dark:text-zinc-800 fill-none"
         />
-
-        {/* Dynamic score arc */}
         <motion.circle
           cx={center}
           cy={center}
@@ -53,21 +43,21 @@ export default function RiskMeter({ score = 0, size = 180, strokeWidth = 12 }: R
           strokeDasharray={circumference}
           initial={{ strokeDashoffset: circumference }}
           animate={{ strokeDashoffset }}
-          transition={{ duration: 1, ease: 'easeOut' }}
+          transition={{ duration: 0.7, ease: 'easeOut' }}
           strokeLinecap="round"
           className="fill-none"
         />
       </svg>
 
-      {/* Center text container */}
+      {/* Screen-reader Twin Representation (WCAG SC 1.1.1) */}
+      <div className="sr-only" role="status" aria-live="polite">
+        Threat Risk Gauge: {clampedScore} out of 100, classified as {statusText}.
+      </div>
+
       <div className="absolute flex flex-col items-center justify-center text-center">
-        <motion.span
-          initial={{ opacity: 0, scale: 0.5 }}
-          animate={{ opacity: 1, scale: 1 }}
-          className="text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100"
-        >
+        <span className="text-3xl font-extrabold tracking-tight tabular-nums text-zinc-900 dark:text-zinc-100">
           {clampedScore}
-        </motion.span>
+        </span>
         <span className="text-[10px] font-bold tracking-widest text-zinc-500 uppercase">
           Threat Score
         </span>

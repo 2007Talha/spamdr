@@ -1,86 +1,86 @@
-import { ScanResult, ThreatIndicator } from '@/types';
+import type { RiskDriver, ScanResult, ThreatIndicator, UserContextMode } from '@/types';
+import { ARCHIVE_EXT_SET, DANGEROUS_EXT_SET } from './threatDictionaries';
+import { buildActionableGuidance, buildSafeDecisionSummary } from './guidanceBuilder';
 
-export function analyzeFileHeuristics(filename: string, filesizeBytes?: number): Partial<ScanResult> {
-  const name = filename.toLowerCase();
+function getExtension(filename: string): string {
+  const idx = filename.lastIndexOf('.');
+  return idx >= 0 ? filename.slice(idx).toLowerCase() : '';
+}
+
+/**
+ * Inspects attachment filenames for executable payloads, double-extension spoofing, and macros.
+ * @param filename - Attachment filename to evaluate.
+ * @param contextMode - Individual or organization audience mode.
+ * @returns Partial ScanResult detailing malware and macro risk drivers.
+ */
+export function analyzeFileHeuristics(
+  filename: string,
+  contextMode: UserContextMode = 'individual'
+): Partial<ScanResult> {
+  const name = filename.trim().toLowerCase();
+  const ext = getExtension(name);
   const indicators: ThreatIndicator[] = [];
   const whySuspicious: string[] = [];
+  const riskDrivers: RiskDriver[] = [];
   let score = 5;
 
-  const DANGEROUS_EXTS = ['.exe', '.bat', '.vbs', '.ps1', '.scr', '.jar', '.msi', '.cmd', '.com', '.pif'];
-  const ARCHIVE_EXTS = ['.zip', '.rar', '.7z', '.tar', '.gz'];
-  const DOC_EXTS = ['.docx', '.docm', '.xlsx', '.xlsm', '.pdf'];
-
-  const matchedDangerous = DANGEROUS_EXTS.find(ext => name.endsWith(ext));
-  if (matchedDangerous) {
+  const isExecutable = DANGEROUS_EXT_SET.has(ext);
+  if (isExecutable) {
     score += 85;
-    whySuspicious.push(`File extension (${matchedDangerous}) is an executable program that can run code on your computer`);
-    indicators.push({ name: 'File Executable Risk', status: 'fail', detail: `High hazard executable format: ${matchedDangerous}` });
+    whySuspicious.push(`File extension (${ext}) is an executable format capable of running malicious code.`);
+    riskDrivers.push({ factor: 'Executable Binary Format', weight: 85, evidence: ext });
+    indicators.push({ name: 'File Executable Risk', status: 'fail', detail: `High-risk binary: ${ext}` });
   } else {
-    indicators.push({ name: 'File Executable Risk', status: 'pass', detail: 'File is not a direct executable binary' });
+    indicators.push({ name: 'File Executable Risk', status: 'pass', detail: 'Not a direct executable binary' });
   }
 
-  // Double extension trick check (e.g. invoice.pdf.exe)
   if (/\.(pdf|docx|xlsx|jpg|png)\.(exe|vbs|bat|scr|ps1)$/.test(name)) {
     score += 90;
-    whySuspicious.push('Uses a double extension trick (e.g. filename.pdf.exe) to disguise malware as a document');
-    indicators.push({ name: 'Extension Spoofing', status: 'fail', detail: 'Malicious double-extension pattern detected' });
+    whySuspicious.push('Uses a double-extension disguise (e.g., invoice.pdf.exe) to trick users.');
+    riskDrivers.push({ factor: 'Double-Extension Spoofing', weight: 90, evidence: name });
+    indicators.push({ name: 'Extension Spoofing', status: 'fail', detail: 'Double-extension pattern detected' });
   } else {
-    indicators.push({ name: 'Extension Spoofing', status: 'pass', detail: 'Normal single extension format' });
+    indicators.push({ name: 'Extension Spoofing', status: 'pass', detail: 'Single extension format' });
   }
 
-  // Macro word doc check
-  if (name.endsWith('.docm') || name.endsWith('.xlsm')) {
+  const isMacroDoc = ext === '.docm' || ext === '.xlsm';
+  if (isMacroDoc) {
     score += 45;
-    whySuspicious.push('Document contains active Macro scripts which can automatically run commands when opened');
-    indicators.push({ name: 'Macro Scripting', status: 'warn', detail: 'Enabled macro document file extension' });
+    whySuspicious.push('Macro-enabled Office document can automatically execute embedded scripts.');
+    riskDrivers.push({ factor: 'Active Macro Scripts', weight: 45, evidence: ext });
+    indicators.push({ name: 'Macro Scripting', status: 'warn', detail: `Macro-enabled type (${ext})` });
   } else {
-    indicators.push({ name: 'Macro Scripting', status: 'pass', detail: 'No macro-enabled extension detected' });
+    indicators.push({ name: 'Macro Scripting', status: 'pass', detail: 'No macro-enabled extension' });
   }
 
-  // Password-protected ZIP indicator keywords
-  if (ARCHIVE_EXTS.some(ext => name.endsWith(ext))) {
-    if (name.includes('pass') || name.includes('protected') || name.includes('invoice')) {
-      score += 35;
-      whySuspicious.push('Archive file has keywords suggesting it is password protected to bypass antivirus scanners');
-      indicators.push({ name: 'Archive Inspection', status: 'warn', detail: 'Archive file requires antivirus scrutiny' });
-    } else {
-      indicators.push({ name: 'Archive Inspection', status: 'pass', detail: 'Standard compressed archive' });
-    }
+  if (ARCHIVE_EXT_SET.has(ext) && (name.includes('pass') || name.includes('protected') || name.includes('invoice'))) {
+    score += 35;
+    whySuspicious.push('Archive matches lures often password-protected to evade antivirus inspection.');
+    riskDrivers.push({ factor: 'Evasive Archive Naming', weight: 35, evidence: name });
+    indicators.push({ name: 'Archive Inspection', status: 'warn', detail: 'Suspicious archive lure' });
   }
 
-  score = Math.min(Math.max(score, 0), 100);
-
-  let threatLevel: ScanResult['threatLevel'] = 'Safe';
-  let summary = 'This file extension and structure appear safe.';
-
-  if (score >= 80) {
-    threatLevel = 'Malware';
-    summary = 'MALWARE ALERT: This file is dangerous and could compromise your computer or steal data if opened.';
-  } else if (score >= 40) {
-    threatLevel = 'Suspicious';
-    summary = 'SUSPICIOUS FILE: Exercise extreme caution. Scan with antivirus before opening.';
-  }
-
-  const recommendedActions: string[] = [];
-  if (threatLevel === 'Safe') {
-    recommendedActions.push('File format looks safe.');
-  } else {
-    recommendedActions.push('Do NOT open or execute this file.');
-    recommendedActions.push('Delete the file from your computer or downloads folder immediately.');
-    recommendedActions.push('Run a full scan using Windows Defender or an active antivirus tool.');
-  }
+  const finalScore = Math.min(Math.max(score, 0), 100);
+  const threatLevel: ScanResult['threatLevel'] =
+    finalScore >= 80 ? 'Malware' : finalScore >= 40 ? 'Suspicious' : 'Safe';
+  const scamCategory = threatLevel === 'Safe' ? 'Legitimate' : 'Malware Delivery';
 
   return {
     threatLevel,
-    score,
+    scamCategory,
+    score: finalScore,
     confidence: 96,
-    summary,
+    safeDecisionSummary: buildSafeDecisionSummary(threatLevel, scamCategory),
+    summary:
+      threatLevel === 'Malware'
+        ? 'MALWARE ALERT: Dangerous attachment capable of compromising your system if opened.'
+        : threatLevel === 'Suspicious'
+          ? 'SUSPICIOUS FILE: Scan with updated endpoint antivirus before opening.'
+          : 'This file format exhibits no executable or macro risk signatures.',
     whySuspicious,
+    riskDrivers,
     indicators,
-    recommendedActions,
-    technicalDetails: {
-      executableContent: !!matchedDangerous,
-      macroDetected: name.endsWith('.docm') || name.endsWith('.xlsm')
-    }
+    recommendedActions: buildActionableGuidance(threatLevel, scamCategory, contextMode),
+    technicalDetails: { executableContent: isExecutable, macroDetected: isMacroDoc },
   };
 }

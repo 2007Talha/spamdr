@@ -1,112 +1,138 @@
-import { ScanResult, ThreatIndicator } from '@/types';
+import type { RiskDriver, ScanResult, ThreatIndicator, UserContextMode } from '@/types';
+import { FAKE_OFFER_PHRASES, URGENCY_PHRASES } from './threatDictionaries';
+import { buildActionableGuidance, buildSafeDecisionSummary } from './guidanceBuilder';
 
-export function analyzeEmailHeuristics(emailText: string): Partial<ScanResult> {
+const FINANCIAL_PHRASES = [
+  'invoiceattached', 'unpaid bill', 'gift card', 'bitcoin',
+  'crypto', 'claim reward', 'refund processed', 'wire money',
+];
+
+function hasSpoofedBrandSender(text: string): boolean {
+  const checks: ReadonlyArray<[string, string]> = [
+    ['from: microsoft', '@microsoft.com'],
+    ['from: paypal', '@paypal.com'],
+    ['from: google', '@google.com'],
+    ['from: apple', '@apple.com'],
+    ['from: amazon', '@amazon.com'],
+  ];
+  return checks.some(([claim, domain]) => text.includes(claim) && !text.includes(domain));
+}
+
+function classifyEmailRisk(score: number): { threatLevel: ScanResult['threatLevel']; summary: string } {
+  if (score >= 80) {
+    return {
+      threatLevel: 'Phishing',
+      summary: 'DANGER: Suspicious phishing email attempting to harvest credentials or coerce payment.',
+    };
+  }
+  if (score >= 50) {
+    return {
+      threatLevel: 'Spam',
+      summary: 'SPAM / SCAM ALERT: Exhibits classic deceptive marketing or fake invoice traits.',
+    };
+  }
+  if (score >= 30) {
+    return {
+      threatLevel: 'Suspicious',
+      summary: 'SUSPICIOUS: Unusual requests or unverified links detected in this email.',
+    };
+  }
+  return {
+    threatLevel: 'Safe',
+    summary: 'This email appears genuine with no strong phishing or spoofing signals.',
+  };
+}
+
+/**
+ * Analyzes email headers and body content for spoofing, urgency, financial lures, and risky links.
+ * @param emailText - Raw email headers and/or body text.
+ * @param contextMode - Individual or organization audience mode.
+ * @returns Partial ScanResult explaining risk drivers and protective actions.
+ */
+export function analyzeEmailHeuristics(
+  emailText: string,
+  contextMode: UserContextMode = 'individual'
+): Partial<ScanResult> {
   const text = emailText.toLowerCase();
   const indicators: ThreatIndicator[] = [];
   const whySuspicious: string[] = [];
+  const riskDrivers: RiskDriver[] = [];
   let score = 5;
 
-  // 1. Urgency & Scare tactics check
-  const URGENT_PHRASES = ['account suspended', 'immediate action required', 'wire transfer', '24 hours to verify', 'unauthorized login', 'security alert', 'legal action', 'final warning', 'payment failed'];
-  const matchedUrgent = URGENT_PHRASES.filter(p => text.includes(p));
-  if (matchedUrgent.length > 0) {
+  const urgentHits = URGENCY_PHRASES.filter((p) => text.includes(p));
+  if (urgentHits.length > 0) {
     score += 30;
-    whySuspicious.push(`Uses high-pressure scare language (${matchedUrgent.join(', ')}) to trick you into acting fast`);
-    indicators.push({ name: 'Urgency & Psychological Pressure', status: 'fail', detail: `Detected urgent language: ${matchedUrgent.join(', ')}` });
+    const ev = urgentHits.slice(0, 3).join(', ');
+    whySuspicious.push(`Uses high-pressure scare language (${ev}) to force hasty decisions.`);
+    riskDrivers.push({ factor: 'Urgency & Scare Tactics', weight: 30, evidence: ev });
+    indicators.push({ name: 'Urgency & Psychological Pressure', status: 'fail', detail: `Detected: ${ev}` });
   } else {
-    indicators.push({ name: 'Urgency & Psychological Pressure', status: 'pass', detail: 'Normal conversational tone detected' });
+    indicators.push({ name: 'Urgency & Psychological Pressure', status: 'pass', detail: 'Normal conversational tone' });
   }
 
-  // 2. Financial / Fake Invoice / Gift Card scam keywords
-  const FINANCIAL_PHRASES = ['invoiceAttached', 'unpaid bill', 'gift card', 'bitcoin', 'crypto', 'claim reward', 'refund processed', 'wire money', 'gift card code'];
-  const matchedFinancial = FINANCIAL_PHRASES.filter(p => text.includes(p));
-  if (matchedFinancial.length > 0) {
+  const finHits = [...FINANCIAL_PHRASES, ...FAKE_OFFER_PHRASES].filter((p) => text.includes(p));
+  if (finHits.length > 0) {
     score += 25;
-    whySuspicious.push(`Contains unexpected financial requests or gift card payments (${matchedFinancial.join(', ')})`);
-    indicators.push({ name: 'Financial & Invoice Safety', status: 'warn', detail: `Financial keywords found: ${matchedFinancial.join(', ')}` });
+    const ev = finHits.slice(0, 3).join(', ');
+    whySuspicious.push(`Contains unexpected financial demands or prize lures (${ev}).`);
+    riskDrivers.push({ factor: 'Financial / Offer Lure', weight: 25, evidence: ev });
+    indicators.push({ name: 'Financial & Offer Safety', status: 'warn', detail: `Matched: ${ev}` });
   } else {
-    indicators.push({ name: 'Financial & Invoice Safety', status: 'pass', detail: 'No unexpected invoice or financial prompts' });
+    indicators.push({ name: 'Financial & Offer Safety', status: 'pass', detail: 'No unexpected payment or prize lures' });
   }
 
-  // 3. Fake Domain / Sender Spoofing Check
-  const hasSpoofedSender = text.includes('from: microsoft') && !text.includes('@microsoft.com') ||
-                            text.includes('from: paypal') && !text.includes('@paypal.com') ||
-                            text.includes('from: google') && !text.includes('@google.com') ||
-                            text.includes('from: apple') && !text.includes('@apple.com');
-  if (hasSpoofedSender) {
+  if (hasSpoofedBrandSender(text)) {
     score += 45;
-    whySuspicious.push('The sender name claims to be a trusted brand, but the email address domain does not match');
-    indicators.push({ name: 'Sender Identity Verification', status: 'fail', detail: 'Sender domain does not match claimed brand name' });
+    whySuspicious.push('Sender display name impersonates a major brand from an unrelated email domain.');
+    riskDrivers.push({ factor: 'Sender Domain Spoofing', weight: 45, evidence: 'Display name/domain mismatch' });
+    indicators.push({ name: 'Sender Identity Verification', status: 'fail', detail: 'Brand/domain mismatch' });
   } else {
-    indicators.push({ name: 'Sender Identity Verification', status: 'pass', detail: 'Sender address domain matches header claims' });
+    indicators.push({ name: 'Sender Identity Verification', status: 'pass', detail: 'No obvious sender spoofing' });
   }
 
-  // 4. Link & URL extraction inside email
-  const urlRegex = /(https?:\/\/[^\s]+)/g;
-  const extractedUrls = emailText.match(urlRegex) || [];
-  if (extractedUrls.length > 0) {
-    const suspiciousLinks = extractedUrls.filter(u => u.includes('bit.ly') || u.includes('.xyz') || u.includes('.info') || u.includes('login') || u.includes('verify'));
-    if (suspiciousLinks.length > 0) {
-      score += 25;
-      whySuspicious.push('Contains shortened or suspicious web links inside the message body');
-      indicators.push({ name: 'Embedded Links', status: 'fail', detail: `${suspiciousLinks.length} suspicious link(s) found inside message` });
-    } else {
-      indicators.push({ name: 'Embedded Links', status: 'pass', detail: `${extractedUrls.length} web link(s) checked` });
-    }
+  const extractedUrls = emailText.match(/(https?:\/\/[^\s]+)/g) ?? [];
+  const riskyUrls = extractedUrls.filter(
+    (u) => u.includes('bit.ly') || u.includes('.xyz') || u.includes('.info') || u.includes('login') || u.includes('verify')
+  );
+  if (riskyUrls.length > 0) {
+    score += 25;
+    whySuspicious.push('Contains shortened or suspicious authentication links inside the email body.');
+    riskDrivers.push({ factor: 'Suspicious Embedded Links', weight: 25, evidence: riskyUrls[0] ?? '' });
+    indicators.push({ name: 'Embedded Links', status: 'fail', detail: `${riskyUrls.length} suspicious link(s) found` });
   } else {
-    indicators.push({ name: 'Embedded Links', status: 'pass', detail: 'No web links in email body' });
+    indicators.push({ name: 'Embedded Links', status: 'pass', detail: `${extractedUrls.length} link(s) checked` });
   }
 
-  // 5. SPF / DKIM / DMARC Header check simulation
-  const hasSpfFail = text.includes('spf=fail') || text.includes('dkim=fail');
+  const hasSpfFail = text.includes('spf=fail') || text.includes('dkim=fail') || text.includes('dmarc=fail');
   if (hasSpfFail) {
     score += 35;
-    whySuspicious.push('Email failed mandatory authentication checks (SPF/DKIM header mismatch)');
-    indicators.push({ name: 'Email Authentication (SPF/DKIM)', status: 'fail', detail: 'Failed cryptographic email origin authentication' });
+    whySuspicious.push('Email failed cryptographic origin authentication (SPF/DKIM/DMARC).');
+    riskDrivers.push({ factor: 'SPF/DKIM Failure', weight: 35, evidence: 'Authentication header failure' });
+    indicators.push({ name: 'Email Authentication (SPF/DKIM)', status: 'fail', detail: 'Header verification failed' });
   } else {
-    indicators.push({ name: 'Email Authentication (SPF/DKIM)', status: 'pass', detail: 'Passed SPF & DKIM signature verification' });
+    indicators.push({ name: 'Email Authentication (SPF/DKIM)', status: 'pass', detail: 'No SPF/DKIM failure markers' });
   }
 
-  // Cap score
-  score = Math.min(Math.max(score, 0), 100);
-
-  let threatLevel: ScanResult['threatLevel'] = 'Safe';
-  let summary = 'This email looks genuine. No warning signs were detected.';
-
-  if (score >= 80) {
-    threatLevel = 'Phishing';
-    summary = 'DANGER: This email is a fake phishing message attempting to trick you into revealing credentials or sending money.';
-  } else if (score >= 50) {
-    threatLevel = 'Spam';
-    summary = 'SPAM ALERT: This message exhibits classic junk email or scam marketing characteristics.';
-  } else if (score >= 30) {
-    threatLevel = 'Suspicious';
-    summary = 'SUSPICIOUS: Proceed with care. This email contains some unusual requests or unexpected links.';
-  }
-
-  const recommendedActions: string[] = [];
-  if (threatLevel === 'Safe') {
-    recommendedActions.push('This message appears safe to read and respond to.');
-  } else {
-    recommendedActions.push('Do NOT click any buttons or links inside this email.');
-    recommendedActions.push('Never download attachments from unverified senders.');
-    recommendedActions.push('Mark as Spam and block the sender in your inbox.');
-    recommendedActions.push('Report the email to your organization security team if received at work.');
-  }
+  const finalScore = Math.min(Math.max(score, 0), 100);
+  const { threatLevel, summary } = classifyEmailRisk(finalScore);
+  const scamCategory = threatLevel === 'Safe' ? 'Legitimate' : 'Suspicious Email';
 
   return {
     threatLevel,
-    score,
+    scamCategory,
+    score: finalScore,
     confidence: 96,
+    safeDecisionSummary: buildSafeDecisionSummary(threatLevel, scamCategory),
     summary,
     whySuspicious,
+    riskDrivers,
     indicators,
-    recommendedActions,
+    recommendedActions: buildActionableGuidance(threatLevel, scamCategory, contextMode),
     technicalDetails: {
       spfStatus: hasSpfFail ? 'FAIL' : 'PASS',
       dkimStatus: hasSpfFail ? 'FAIL' : 'PASS',
       dmarcStatus: hasSpfFail ? 'FAIL' : 'PASS',
-      extractedUrls
-    }
+      extractedUrls,
+    },
   };
 }

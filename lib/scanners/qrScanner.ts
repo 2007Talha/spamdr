@@ -1,33 +1,40 @@
-import { ScanResult } from '@/types';
+import type { ScanResult, UserContextMode } from '@/types';
 import { analyzeUrlHeuristics } from './urlScanner';
+import { buildActionableGuidance, buildSafeDecisionSummary } from './guidanceBuilder';
 
-export function analyzeQrHeuristics(qrPayload: string): Partial<ScanResult> {
+/**
+ * Evaluates decoded QR code payloads by routing embedded URLs to the URL scam analyzer.
+ * @param qrPayload - Decoded QR string or URL payload.
+ * @param contextMode - Individual or organization audience mode.
+ * @returns Partial ScanResult explaining QR link or text safety.
+ */
+export function analyzeQrHeuristics(
+  qrPayload: string,
+  contextMode: UserContextMode = 'individual'
+): Partial<ScanResult> {
   const clean = qrPayload.trim();
-  
   if (clean.startsWith('http://') || clean.startsWith('https://') || clean.includes('.')) {
-    const urlAnalysis = analyzeUrlHeuristics(clean);
+    const urlResult = analyzeUrlHeuristics(clean, contextMode);
     return {
-      ...urlAnalysis,
-      summary: `QR Code Target: ${urlAnalysis.summary}`,
+      ...urlResult,
+      summary: `QR Code Target: ${urlResult.summary ?? 'Evaluated link.'}`,
       technicalDetails: {
-        ...urlAnalysis.technicalDetails,
-        extractedUrls: [clean]
-      }
+        ...urlResult.technicalDetails,
+        extractedUrls: [clean],
+      },
     };
   }
 
-  // Non-URL QR payload (text or WiFi or VCard)
   return {
     threatLevel: 'Safe',
+    scamCategory: 'Legitimate',
     score: 10,
     confidence: 90,
-    summary: 'This QR code contains plain text or contact data rather than an external web link.',
+    safeDecisionSummary: buildSafeDecisionSummary('Safe', 'Legitimate'),
+    summary: 'QR code contains plain text or contact data rather than an external web link.',
     whySuspicious: [],
-    indicators: [
-      { name: 'QR Code Data Type', status: 'pass', detail: 'Contains standard text content, not an automated link' }
-    ],
-    recommendedActions: [
-      'Verify the text content before sharing or saving.'
-    ]
+    riskDrivers: [],
+    indicators: [{ name: 'QR Payload Type', status: 'pass', detail: 'Non-URL text payload' }],
+    recommendedActions: buildActionableGuidance('Safe', 'Legitimate', contextMode),
   };
 }
